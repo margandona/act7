@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Slide 7 - Recomendaciones finales</title>
+
+<style>
+  body {
+    background: #f5f6fa;
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .content-wrapper {
+    max-width: 960px;
+    width: 100%;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.8rem 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    position: relative;
+  }
+
+  h2 {
+    margin: 0 0 0.2rem 0;
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #666;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  .layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr);
+    gap: 1.5rem;
+    margin-top: 1.4rem;
+  }
+
+  @media (max-width: 800px) {
+    body {
+      padding: 1.2rem;
+    }
+    .card {
+      padding: 1.4rem 1rem;
+    }
+    .layout-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Tarjetas animadas */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .action-card {
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+    border: 1px solid rgba(148,163,184,0.5);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border 0.12s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .action-card h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #1e293b;
+  }
+
+  .action-card span {
+    font-size: 0.85rem;
+    color: #475569;
+  }
+
+  .action-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15,23,42,0.15);
+  }
+
+  .action-card.selected {
+    border: 2px solid #6366f1;
+    box-shadow: 0 0 0 2px rgba(129,140,248,0.4);
+  }
+
+  /* Panel de detalle */
+  .detail-panel {
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 1.2rem 1.3rem;
+    border: 1px solid #e2e8f0;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .detail-content h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .detail-content p {
+    margin: 0.2rem 0;
+    font-size: 0.95rem;
+  }
+
+  .detail-content ul {
+    padding-left: 1.1rem;
+    margin: 0.3rem 0;
+    font-size: 0.95rem;
+  }
+
+  .detail-content li {
+    margin-bottom: 0.2rem;
+  }
+
+  .reflection-box {
+    margin-top: 1.2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    font-size: 0.93rem;
+  }
+
+  .reflection-box p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .reflection-highlight {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  /* Audio ambiente */
+  .audio-block {
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .audio-block span {
+    font-size: 0.9rem;
+    color: #475569;
+  }
+
+  .audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-audio {
+    border: none;
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background: #22c55e;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .btn-audio.paused {
+    background: #0ea5e9;
+  }
+
+  .audio-status {
+    font-size: 0.8rem;
+    color: #64748b;
+  }
+
+  /* Imagen sugerida */
+  .image-hint {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: #6b7280;
+    text-align: right;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="content-wrapper">
+  <section class="card">
+    <h2>✨ Sugerencias para una gestión emocional sostenible</h2>
+    <p class="subtitle">Slide 7 — Recomendaciones finales</p>
+
+    <div class="layout-grid">
+      <!-- Tarjetas de acciones -->
+      <div>
+        <p style="font-size:0.92rem;color:#4b5563;margin-bottom:0.8rem;">
+          Haz clic en una tarjeta para ver la recomendación en detalle.
+        </p>
+
+        <div class="cards-grid">
+          <div class="action-card selected" data-id="respira">
+            <h3>🌬️ Respira → Regula</h3>
+            <span>Técnica 4-6-4 para bajar la intensidad emocional.</span>
+          </div>
+          <div class="action-card" data-id="pausa">
+            <h3>⏸️ Pausa emocional (D.O.E.)</h3>
+            <span>Detener → Observar → Elegir antes de responder.</span>
+          </div>
+          <div class="action-card" data-id="anclaje">
+            <h3>🧘 Anclaje corporal</h3>
+            <span>Usar el cuerpo como punto de regreso al presente.</span>
+          </div>
+          <div class="action-card" data-id="asertividad">
+            <h3>💬 Asertividad breve</h3>
+            <span>Guion corto para pedir espacio y regularte.</span>
+          </div>
+          <div class="action-card" data-id="reflexion">
+            <h3>🟡 Reflexión final</h3>
+            <span>Recordar que la emoción es un estado, no una identidad.</span>
+          </div>
+        </div>
+
+        <p class="image-hint">
+          Imagen sugerida: ilustración minimalista de calma (paisaje suave, figura respirando, etc.).
+        </p>
+      </div>
+
+      <!-- Panel de detalle -->
+      <div class="detail-panel">
+        <div class="detail-content" id="detail-content">
+          <!-- Contenido inicial: Respira → Regula -->
+          <h3>🌬️ Respira → Regula (Técnica 4-6-4)</h3>
+          <p>
+            La respiración consciente es una de las formas más rápidas de regular la activación del sistema nervioso.
+          </p>
+          <ul>
+            <li><strong>Inhala</strong> por la nariz durante 4 segundos.</li>
+            <li><strong>Retén</strong> el aire durante 6 segundos.</li>
+            <li><strong>Exhala</strong> por la boca durante 4 segundos.</li>
+          </ul>
+          <p style="font-size:0.9rem;">
+            Repite este ciclo 3 veces cuando sientas tensión o ansiedad. Puedes hacerlo discretamente en tu puesto de trabajo.
+          </p>
+        </div>
+
+        <div class="reflection-box" id="reflection-box">
+          <p class="reflection-highlight">
+            “Lo que siento hoy puede no ser lo que soy mañana.”
+          </p>
+          <p style="margin-top:0.4rem;">
+            Las emociones son estados temporales, no identidades permanentes.  
+            Con práctica consciente, puedes elegir desde qué espacio emocional deseas actuar.
+          </p>
+        </div>
+
+        <div class="audio-block">
+          <span>🎧 Audio: sonido ambiente relajante (30 s)</span>
+          <div class="audio-controls">
+            <button class="btn-audio paused" id="audio-toggle">Reproducir</button>
+            <span class="audio-status" id="audio-status">En pausa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Audio ambiente (reemplaza la ruta por tu archivo real) -->
+<audio id="ambient-audio" src="audio/ambiente-relajante.mp3" loop></audio>
+
+<script>
+  // --- Datos de detalle por tarjeta ---
+  const detailData = {
+    respira: {
+      title: '🌬️ Respira → Regula (Técnica 4-6-4)',
+      html: `
+        <p>
+          La respiración consciente ayuda a bajar la intensidad emocional y a darle tiempo a tu cerebro
+          para responder en vez de reaccionar.
+        </p>
+        <ul>
+          <li><strong>Inhala</strong> por la nariz durante 4 segundos.</li>
+          <li><strong>Retén</strong> el aire durante 6 segundos.</li>
+          <li><strong>Exhala</strong> por la boca durante 4 segundos.</li>
+        </ul>
+        <p style="font-size:0.9rem;">
+          Repite este ciclo 3 veces cuando sientas tensión o ansiedad.  
+          Puedes usarlo antes de una reunión difícil, un correo complejo o una conversación desafiante.
+        </p>
+      `
+    },
+    pausa: {
+      title: '⏸️ Pausa emocional (D.O.E.)',
+      html: `
+        <p>
+          La pausa emocional te permite salir del piloto automático y volver a elegir tu respuesta.
+        </p>
+        <ul>
+          <li><strong>D – Detener:</strong> frena un momento antes de contestar o actuar.</li>
+          <li><strong>O – Observar:</strong> pregúntate “¿Qué estoy sintiendo? ¿Qué pasa en mi cuerpo?”</li>
+          <li><strong>E – Elegir:</strong> decide desde qué emoción quieres responder.</li>
+        </ul>
+        <p style="font-size:0.9rem;">
+          Este método es especialmente útil en el trabajo cuando sientes que algo te desborda o
+          que podrías decir algo de lo que luego te arrepientas.
+        </p>
+      `
+    },
+    anclaje: {
+      title: '🧘 Anclaje corporal',
+      html: `
+        <p>
+          El cuerpo puede ser un “ancla” para volver al presente cuando la mente se acelera.
+        </p>
+        <ul>
+          <li>Estira el cuello suavemente hacia los lados.</li>
+          <li>Suelta la mandíbula, dejando un pequeño espacio entre los dientes.</li>
+          <li>Mueve los dedos de las manos y de los pies conscientemente.</li>
+          <li>Apoya los pies firmemente en el suelo y siente el contacto.</li>
+        </ul>
+        <p style="font-size:0.9rem;">
+          Estas microacciones le recuerdan a tu sistema nervioso que hay un punto seguro aquí y ahora,
+          incluso en contextos laborales exigentes.
+        </p>
+      `
+    },
+    asertividad: {
+      title: '💬 Asertividad breve',
+      html: `
+        <p>
+          Ser asertivo no es responder perfecto, sino cuidar la relación y tu propio estado emocional.
+        </p>
+        <p>
+          <strong>Guion sugerido:</strong>  
+          <em>"Necesito un momento para responder de forma adecuada. ¿Podemos retomar esto en 5 minutos?"</em>
+        </p>
+        <p style="font-size:0.9rem;">
+          Esta frase te da tiempo para regularte, respirar y pensar mejor tu respuesta, en lugar de responder
+          desde la reactividad o el impulso.
+        </p>
+      `
+    },
+    reflexion: {
+      title: '🟡 Reflexión final',
+      html: `
+        <p>
+          Tus emociones hablan de lo que estás viviendo ahora, no definen tu valor ni quién eres.
+        </p>
+        <p>
+          <strong>"Lo que siento hoy puede no ser lo que soy mañana."</strong>
+        </p>
+        <p style="font-size:0.9rem;">
+          Recordar esto te permite mirar tus estados emocionales con más amabilidad y menos juicio,
+          abriendo espacio para el aprendizaje y la transformación.
+        </p>
+      `
+    }
+  };
+
+  const cards = document.querySelectorAll('.action-card');
+  const detailContent = document.getElementById('detail-content');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      // seleccionar tarjeta
+      cards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+
+      const id = card.getAttribute('data-id');
+      const data = detailData[id];
+
+      if (data) {
+        detailContent.innerHTML = `
+          <h3>${data.title}</h3>
+          ${data.html}
+        `;
+      }
+    });
+  });
+
+  // --- Audio ambiente ---
+  const audio = document.getElementById('ambient-audio');
+  const btnAudio = document.getElementById('audio-toggle');
+  const audioStatus = document.getElementById('audio-status');
+
+  let isPlaying = false;
+
+  btnAudio.addEventListener('click', () => {
+    if (!isPlaying) {
+      audio.play().then(() => {
+        isPlaying = true;
+        btnAudio.textContent = 'Pausar';
+        btnAudio.classList.remove('paused');
+        audioStatus.textContent = 'Reproduciendo sonido ambiente…';
+      }).catch(() => {
+        audioStatus.textContent = 'No se pudo reproducir el audio (revisa permisos o archivo).';
+      });
+    } else {
+      audio.pause();
+      isPlaying = false;
+      btnAudio.textContent = 'Reproducir';
+      btnAudio.classList.add('paused');
+      audioStatus.textContent = 'En pausa';
+    }
+  });
+</script>
+
+</body>
+</html>
