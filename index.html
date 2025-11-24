@@ -158,10 +158,8 @@
     padding-top: 0.8rem;
     border-top: 1px dashed #cbd5e1;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
     gap: 0.6rem;
-    flex-wrap: wrap;
   }
 
   .audio-block span {
@@ -169,30 +167,14 @@
     color: #475569;
   }
 
-  .audio-controls {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  .audio-player {
+    width: 100%;
   }
 
-  .btn-audio {
-    border: none;
-    border-radius: 999px;
-    padding: 0.45rem 0.9rem;
-    font-size: 0.9rem;
-    cursor: pointer;
-    background: #22c55e;
-    color: #fff;
-    font-weight: 600;
-  }
-
-  .btn-audio.paused {
-    background: #0ea5e9;
-  }
-
-  .audio-status {
-    font-size: 0.8rem;
-    color: #64748b;
+  .audio-player audio {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
   }
 
   /* Imagen sugerida */
@@ -276,19 +258,18 @@
         </div>
 
         <div class="audio-block">
-          <span>🎧 Audio: sonido ambiente relajante (30 s)</span>
-          <div class="audio-controls">
-            <button class="btn-audio paused" id="audio-toggle">Reproducir</button>
-            <span class="audio-status" id="audio-status">En pausa</span>
+          <span>🎧 Audio: sonido ambiente relajante para concentración</span>
+          <div class="audio-player">
+            <audio controls loop>
+              <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+              Tu navegador no soporta el elemento de audio.
+            </audio>
           </div>
         </div>
       </div>
     </div>
   </section>
 </div>
-
-<!-- Audio ambiente (reemplaza la ruta por tu archivo real) -->
-<audio id="ambient-audio" src="audio/ambiente-relajante.mp3" loop></audio>
 
 <script>
   // --- Datos de detalle por tarjeta ---
@@ -398,32 +379,6 @@
         `;
       }
     });
-  });
-
-  // --- Audio ambiente ---
-  const audio = document.getElementById('ambient-audio');
-  const btnAudio = document.getElementById('audio-toggle');
-  const audioStatus = document.getElementById('audio-status');
-
-  let isPlaying = false;
-
-  btnAudio.addEventListener('click', () => {
-    if (!isPlaying) {
-      audio.play().then(() => {
-        isPlaying = true;
-        btnAudio.textContent = 'Pausar';
-        btnAudio.classList.remove('paused');
-        audioStatus.textContent = 'Reproduciendo sonido ambiente…';
-      }).catch(() => {
-        audioStatus.textContent = 'No se pudo reproducir el audio (revisa permisos o archivo).';
-      });
-    } else {
-      audio.pause();
-      isPlaying = false;
-      btnAudio.textContent = 'Reproducir';
-      btnAudio.classList.add('paused');
-      audioStatus.textContent = 'En pausa';
-    }
   });
 </script>
 
